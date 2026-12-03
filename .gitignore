@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+studies/*/data/
+studies/*/results/*_raw.jsonl
