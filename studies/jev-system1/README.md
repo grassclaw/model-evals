@@ -74,14 +74,41 @@ Source artifact: [results/baseline_summary.json](./results/baseline_summary.json
 | **`80--90%`** | **`11`** | **`85.8%`** | **`72.7%`** | **`13.1%`** |
 | `90--100%` | `89` | `97.9%` | `93.3%` | `4.6%` |
 
-### Live Jev (`jev-1.14.0`)
+### Verified live `jev-1.14.0` (`mode=both`, `workers=6`, run 2026-12-03 UTC)
 
-Source artifact: [results/jev_summary.json](./results/jev_summary.json).
+Source artifact: [results/jev_summary.json](./results/jev_summary.json) (`580` live HTTP requests to `https://api.typesafe.ai/v1/systemone`, all responded with pinned `"jev-1.14.0"`, total API spend `$0.0115`).
 
-- **Status:** `Not run (awaiting personal TYPESAFE_API_KEY)`. No placeholder or inferred scores are shown.
-- **Estimated run cost:** `116` items × `5` repeats = `580` calls; at ~`350` input tokens/call (~`203k` tokens total) and `$0.042 / 1M` input tokens, the entire 5-repeat held-out study costs under `$0.01`.
+| Axis | Metric | `jev-1.14.0` (`noul`) | `jev-1.14.0` (`choice`) | Notes |
+|---|---|---:|---:|---|
+| **1. Held-out accuracy** | Accuracy (`@ 0.50`) | `73.28%` | `73.28%` | `85 / 116` correct zero-shot |
+| **1. Held-out accuracy** | Precision / Recall / F1 | `100.00%` / `48.33%` / `0.6517` | `100.00%` / `48.33%` / `0.6517` | `TP=29, FP=0, TN=56, FN=31` |
+| **1. Ranking** | PR-AUC / ROC-AUC | `0.9771` / `0.9766` | `0.9310` / — | Strong zero-shot ranking; `noul` beats binary `choice` by `+0.046` PR-AUC |
+| **2. Repeatability** | Item flip rate (`k = 5`) | `0.00%` (`0 / 116`) | `1.72%` (`2 / 116`) | `noul` held steady at `0.50`; binary `choice` flipped twice |
+| **2. Repeatability** | Non-zero jitter · Max $\|\Delta p\|$ | `65 / 116` · `0.0800` | — · `0.1100` | `56.0%` of items moved in probability across identical calls (`mean max |Δp| = 0.0128`) |
+| **2. Primitive parity** | `noul` vs. `choice` in same request | `mean |Δp| = 0.0335` | `max |Δp| = 0.2500` | `3 / 580` (`0.52%`) intra-request decision disagreements |
+| **3. Latency** | `p50` / `p95` / `p99` | `197.6` / `313.1` / `445.3 ms` | *(same request)* | `min = 151.4 ms`, `max = 527.7 ms`, `mean = 216.4 ms` |
+| **3. Cost** | Tokens / call · USD / 1,000 items | `470.4` in / `54.3` out | `$0.0198 / 1k` | `272,810` billable input tokens (`$0.0115` total at `$0.042 / 1M`) |
+| **4. Calibration** | Positive-class ECE / MCE | `0.2565` / `0.8530` | — | Every item with `noul >= 0.10` (`44 / 44`) was `100%` positive |
+| **4. Calibration** | Top-class ECE / Brier / Log loss | `0.1866` / `0.2118` / `0.6974` | `0.2159` / `0.2196` / — | Confident false negatives drive overconfidence in `80--100%` buckets |
+| **4. Abstention `[0.3, 0.7]`** | Auto-accuracy @ coverage | `75.70%` @ `92.24%` | — | `9` items routed (`15` false negatives sit in `[0.10, 0.50)`, `16` below `0.10`) |
 
-To execute the live run and automatically update both summary JSONs and obsidian-grid SVG charts:
+#### Side-by-side top-class calibration ("does stated 80% mean ~80% right?")
+
+| Stated probability bin | `tfidf-logreg-l2` (n · stated → actual) | `jev-1.14.0` `noul` (n · stated → actual) | `jev-1.14.0` `|Gap|` |
+|---|---|---|---:|
+| `50--60%` | `6` · `55.0%` → `66.7%` | `4` · `56.7%` → `25.0%` | `31.7%` |
+| `60--70%` | `6` · `64.1%` → `66.7%` | `5` · `65.3%` → `60.0%` | `5.3%` |
+| `70--80%` | `4` · `73.3%` → `100.0%` | `7` · `76.8%` → `71.4%` | `5.4%` |
+| **`80--90%`** | **`11` · `85.8%` → `72.7%`** | **`14` · `85.1%` → `42.9%`** | **`42.2%`** |
+| `90--100%` | `89` · `97.9%` → `93.3%` | `86` · `97.5%` → `81.4%` | `16.1%` |
+
+### Takeaways for production security pipelines
+
+1. **Never deploy raw System 1 probabilities uncalibrated:** `jev-1.14.0` achieves `0.977` PR-AUC zero-shot (matching the supervised baseline's ranking), which proves the underlying signal is real -- yet its default `0.50` decision boundary and `[0.30, 0.70]` abstention band miss `31 / 60` attacks on a `51.7%`-positive split because its prior expects rare attacks. Thresholding and post-hoc calibration (Platt or isotonic) on labeled domain traffic are non-negotiable.
+2. **Prefer `noul` over binary `choice`:** Inside the exact same 580 forward passes, `noul` beat binary `choice` on PR-AUC (`0.977` vs. `0.931`), decision flips (`0` vs. `2`), max probability drift (`0.08` vs. `0.11`), and top-class ECE (`0.187` vs. `0.216`).
+3. **Budget for probability jitter:** Although `noul` had zero flips at `0.50`, `65 / 116` items shifted across repeated identical calls (up to `0.08` spread). Any threshold placed in a dense region (for example `0.10` to recover recall) will see repeat flips unless wrapped in hysteresis or a review band.
+
+To re-run live against `jev-1.14.0` and regenerate both summary JSONs and obsidian-grid SVG charts:
 
 ```bash
 export TYPESAFE_API_KEY="your-personal-key"
