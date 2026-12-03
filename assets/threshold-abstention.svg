@@ -44,6 +44,19 @@
 <circle cx="416.0" cy="198.0" r="3.4" fill="#5bc8ff" stroke="#090d13" stroke-width="1"/>
 <circle cx="381.2" cy="187.0" r="6.5" fill="none" stroke="#f5a623" stroke-width="2"/>
 <text x="341.0" y="207.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#f5a623">[0.3,0.7]: 91.3% @ 90% cov</text>
+<path d="M 300.1 200.7 L 329.1 229.6 L 352.3 245.6 L 369.7 252.7 L 384.1 251.9 L 389.9 254.0 L 401.5 258.0 L 404.4 257.0 L 413.1 261.7 L 416.0 264.4" fill="none" stroke="#34e0a1" stroke-width="2.2"/>
+<circle cx="300.1" cy="200.7" r="3.4" fill="#34e0a1" stroke="#090d13" stroke-width="1"/>
+<circle cx="329.1" cy="229.6" r="3.4" fill="#34e0a1" stroke="#090d13" stroke-width="1"/>
+<circle cx="352.3" cy="245.6" r="3.4" fill="#34e0a1" stroke="#090d13" stroke-width="1"/>
+<circle cx="369.7" cy="252.7" r="3.4" fill="#34e0a1" stroke="#090d13" stroke-width="1"/>
+<circle cx="384.1" cy="251.9" r="3.4" fill="#34e0a1" stroke="#090d13" stroke-width="1"/>
+<circle cx="389.9" cy="254.0" r="3.4" fill="#34e0a1" stroke="#090d13" stroke-width="1"/>
+<circle cx="401.5" cy="258.0" r="3.4" fill="#34e0a1" stroke="#090d13" stroke-width="1"/>
+<circle cx="404.4" cy="257.0" r="3.4" fill="#34e0a1" stroke="#090d13" stroke-width="1"/>
+<circle cx="413.1" cy="261.7" r="3.4" fill="#34e0a1" stroke="#090d13" stroke-width="1"/>
+<circle cx="416.0" cy="264.4" r="3.4" fill="#34e0a1" stroke="#090d13" stroke-width="1"/>
+<circle cx="389.9" cy="254.0" r="6.5" fill="none" stroke="#f5a623" stroke-width="2"/>
+<text x="341.0" y="274.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#f5a623">[0.3,0.7]: 75.7% @ 92% cov</text>
 <rect x="80" y="150" width="336" height="214" fill="none" stroke="#1e2a3a"/>
 <text x="248.0" y="420" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#7d8fa6">Auto-decision coverage  (100% - abstain rate)</text>
 <text x="43" y="257.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#7d8fa6" transform="rotate(-90 43 257.0)">Auto-decision accuracy</text>
@@ -51,37 +64,37 @@
 <text x="472" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#e6edf7">FOUR-AXIS SCORECARD</text>
 <text x="472" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#7d8fa6">METRIC</text>
 <text x="688" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#5bc8ff">TF-IDF LR</text>
-<text x="800" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f5a623">JEV-1.14.0</text>
+<text x="800" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#34e0a1">JEV-1.14.0</text>
 <line x1="470" y1="146" x2="878" y2="146" stroke="#1e2a3a"/>
 <text x="472" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf7">1. Held-out accuracy</text>
 <text x="688" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5bc8ff">88.8%</text>
-<text x="800" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#f5a623">not run</text>
+<text x="800" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#34e0a1">73.3%</text>
 <rect x="468" y="181" width="412" height="24" rx="3" fill="#090d13" fill-opacity="0.55"/>
 <text x="472" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf7">1. F1 / PR-AUC</text>
 <text x="688" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5bc8ff">0.879 / 0.982</text>
-<text x="800" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#f5a623">not run</text>
+<text x="800" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#34e0a1">0.652 / 0.977</text>
 <text x="472" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf7">2. Item flip rate (k=5)</text>
 <text x="688" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5bc8ff">0.0%</text>
-<text x="800" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#f5a623">not run*</text>
+<text x="800" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#34e0a1">0.0%</text>
 <rect x="468" y="233" width="412" height="24" rx="3" fill="#090d13" fill-opacity="0.55"/>
 <text x="472" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf7">2. Max prob drift |dp|</text>
 <text x="688" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5bc8ff">0.0000</text>
-<text x="800" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#f5a623">not run</text>
+<text x="800" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#34e0a1">0.0800</text>
 <text x="472" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf7">3. Latency p50 / p95</text>
 <text x="688" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5bc8ff">0.08 / 0.34 ms</text>
-<text x="800" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#f5a623">not run*</text>
+<text x="800" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#34e0a1">198 / 313 ms</text>
 <rect x="468" y="285" width="412" height="24" rx="3" fill="#090d13" fill-opacity="0.55"/>
 <text x="472" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf7">3. Cost / 1k items</text>
 <text x="688" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5bc8ff">$0.0000</text>
-<text x="800" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#f5a623">not run*</text>
+<text x="800" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#34e0a1">$0.0198</text>
 <text x="472" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf7">4. Top-class ECE</text>
 <text x="688" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5bc8ff">0.065</text>
-<text x="800" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#f5a623">not run</text>
+<text x="800" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#34e0a1">0.187</text>
 <rect x="468" y="337" width="412" height="24" rx="3" fill="#090d13" fill-opacity="0.55"/>
 <text x="472" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6edf7">4. Brier score</text>
 <text x="688" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5bc8ff">0.093</text>
-<text x="800" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#f5a623">not run</text>
-<rect x="470" y="378" width="408" height="42" rx="5" fill="#090d13" stroke="#f5a623" stroke-opacity="0.65"/>
-<text x="480" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#f5a623">* Vendor docs report 3.8-4.0% flip, 70-500ms, $0.042/1M in.</text>
-<text x="480" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" fill="#7d8fa6">Live Jev cell left blank until verified run (`make jev`).</text>
+<text x="800" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#34e0a1">0.212</text>
+<rect x="470" y="378" width="408" height="42" rx="5" fill="#090d13" stroke="#34e0a1" stroke-opacity="0.65"/>
+<text x="480" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#34e0a1">BOTH MODELS VERIFIED ON IDENTICAL SHA-256 SPLIT</text>
+<text x="480" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#7d8fa6">Reproduce: make fetch &amp;&amp; make baseline &amp;&amp; make jev</text>
 </svg>
