@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import sys
 import time
@@ -158,48 +159,69 @@ def cmd_jev(args: argparse.Namespace) -> int:
         raise ValueError(f"Unsupported mode '{mode}'; choose noul, choice, or both")
 
     client = TypeSafeClient(endpoint=endpoint)
+    workers = max(1, int(args.workers))
     receipts: list[dict[str, Any]] = []
     responded_models: set[str] = set()
 
-    for rep in range(1, repeats + 1):
-        for row in test_rows:
-            res = client.system_one(
-                model=model_id,
-                state=row["text"],
-                questions=questions,
-                allow_alias=bool(args.allow_alias),
-                noul_key=noul_key,
-                choice_key=choice_key,
-                positive_choice="injection",
-            )
-            responded_models.add(res.responded_model)
-            primary_prob = (
-                res.noul_prob if res.noul_prob is not None else res.choice_prob_positive
-            )
-            assert primary_prob is not None
-            receipts.append(
-                {
-                    "item_id": row["id"],
-                    "repeat": rep,
-                    "label": 1 if int(row["label"]) == pos_label else 0,
-                    "prob_positive": round(primary_prob, 8),
-                    "noul_prob": round(res.noul_prob, 8) if res.noul_prob is not None else None,
-                    "choice_prob_positive": (
-                        round(res.choice_prob_positive, 8)
-                        if res.choice_prob_positive is not None
-                        else None
-                    ),
-                    "choice_confidence_reported": (
-                        round(res.choice_confidence_reported, 8)
-                        if res.choice_confidence_reported is not None
-                        else None
-                    ),
-                    "latency_ms": round(res.latency_ms, 3),
-                    "input_tokens": res.input_tokens,
-                    "output_tokens": res.output_tokens,
-                }
-            )
+    tasks = [(rep, row) for rep in range(1, repeats + 1) for row in test_rows]
+    total_calls = len(tasks)
 
+    def _run_one(task: tuple[int, dict[str, Any]]) -> tuple[str, dict[str, Any]]:
+        rep, row = task
+        res = client.system_one(
+            model=model_id,
+            state=row["text"],
+            questions=questions,
+            allow_alias=bool(args.allow_alias),
+            noul_key=noul_key,
+            choice_key=choice_key,
+            positive_choice="injection",
+        )
+        primary_prob = (
+            res.noul_prob if res.noul_prob is not None else res.choice_prob_positive
+        )
+        assert primary_prob is not None
+        receipt = {
+            "item_id": row["id"],
+            "repeat": rep,
+            "label": 1 if int(row["label"]) == pos_label else 0,
+            "prob_positive": round(primary_prob, 8),
+            "noul_prob": round(res.noul_prob, 8) if res.noul_prob is not None else None,
+            "choice_prob_positive": (
+                round(res.choice_prob_positive, 8)
+                if res.choice_prob_positive is not None
+                else None
+            ),
+            "choice_confidence_reported": (
+                round(res.choice_confidence_reported, 8)
+                if res.choice_confidence_reported is not None
+                else None
+            ),
+            "latency_ms": round(res.latency_ms, 3),
+            "input_tokens": res.input_tokens,
+            "output_tokens": res.output_tokens,
+        }
+        return res.responded_model, receipt
+
+    completed = 0
+    if workers == 1:
+        for task in tasks:
+            resp_model, rec = _run_one(task)
+            responded_models.add(resp_model)
+            receipts.append(rec)
+            completed += 1
+            if completed % 50 == 0 or completed == total_calls:
+                print(f"  progress: {completed}/{total_calls} calls", flush=True)
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            for resp_model, rec in pool.map(_run_one, tasks):
+                responded_models.add(resp_model)
+                receipts.append(rec)
+                completed += 1
+                if completed % 50 == 0 or completed == total_calls:
+                    print(f"  progress: {completed}/{total_calls} calls", flush=True)
+
+    receipts.sort(key=lambda r: (r["item_id"], r["repeat"]))
     raw_path = study_dir / "results" / f"{output_name}_raw.jsonl"
     _write_jsonl(raw_path, receipts)
 
@@ -220,6 +242,7 @@ def cmd_jev(args: argparse.Namespace) -> int:
         "dataset": ds["name"],
         "test_sha256": manifest["splits"][ds["test_split"]]["sha256"],
         "mode": mode,
+        "workers": workers,
         "responded_models": sorted(responded_models),
         "endpoint": endpoint,
     }
@@ -289,6 +312,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_jev.add_argument("--model", default=None, help="Pinned model ID (default from config.json)")
     p_jev.add_argument("--mode", choices=["noul", "choice", "both"], default=None)
     p_jev.add_argument("--repeats", type=int, default=None)
+    p_jev.add_argument("--workers", type=int, default=1, help="Concurrent HTTP workers (default 1)")
     p_jev.add_argument("--limit", type=int, default=None, help="Optional cap on held-out items")
     p_jev.add_argument("--output-name", default="jev", help="Result prefix under results/")
     p_jev.add_argument("--price-in", type=float, default=None, help="Override USD per 1M input tokens")
