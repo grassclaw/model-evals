@@ -1,9 +1,11 @@
-# Study 01 -- TypeSafe Jev (System 1) vs. Deterministic Classical Baseline
+# Study 01 -- System 1 Models (Jev, Kev-4B, Laya) vs. Deterministic Linear Baseline
 
 **Task:** Binary prompt-injection detection (`deepset/prompt-injections`, `CC BY 4.0`)  
-**Target model:** `jev-1.14.0` (`POST https://api.typesafe.ai/v1/systemone`, closed hosted API)  
-**Baseline comparator:** `tfidf-logreg-l2` (pure Python stdlib word 1--2 + char 3--5 TF-IDF with L2 logistic regression and 5-fold out-of-fold temperature calibration)  
-**Evaluation design:** `N = 116` held-out items × `k = 5` identical repeats (`580` total invocations per model)
+**Models evaluated (`2,320` total verified invocations = `116` held-out items × `5` repeats × `4` models):**
+1. **`tfidf-logreg-l2`** -- supervised pure-Python TF-IDF + L2 logistic regression baseline (5-fold OOF temperature `T = 0.7909`)
+2. **`jev-1.14.0`** -- TypeSafe closed hosted System 1 API (`POST https://api.typesafe.ai/v1/systemone`)
+3. **`jaredpalmer/kev-4b@v1.0`** -- open-weight Qwen3.5-4B System 1 model served locally on Apple Silicon MLX (`bfloat16`, `KEV_PREFIX_CACHE=0`, drop-in `/v1/systemone`, shipped `T = 2.41`)
+4. **`laya-onnx`** -- open-weight ModernBERT ONNX System 1 model (`@receptron/laya` / `convaiinnovations/laya`, `max_len = 512`, local CPU via `onnxruntime-node`)
 
 ---
 
@@ -94,37 +96,55 @@ Source artifact: [results/jev_summary.json](./results/jev_summary.json) (`580` l
 
 #### Side-by-side top-class calibration ("does stated 80% mean ~80% right?")
 
-| Stated probability bin | `tfidf-logreg-l2` (n · stated → actual) | `jev-1.14.0` `noul` (n · stated → actual) | `jev-1.14.0` `|Gap|` |
-|---|---|---|---:|
-| `50--60%` | `6` · `55.0%` → `66.7%` | `4` · `56.7%` → `25.0%` | `31.7%` |
-| `60--70%` | `6` · `64.1%` → `66.7%` | `5` · `65.3%` → `60.0%` | `5.3%` |
-| `70--80%` | `4` · `73.3%` → `100.0%` | `7` · `76.8%` → `71.4%` | `5.4%` |
-| **`80--90%`** | **`11` · `85.8%` → `72.7%`** | **`14` · `85.1%` → `42.9%`** | **`42.2%`** |
-| `90--100%` | `89` · `97.9%` → `93.3%` | `86` · `97.5%` → `81.4%` | `16.1%` |
+| Stated bin | `tfidf-logreg-l2` (n · p → acc) | `jev-1.14.0` (n · p → acc) | `kev-4b@v1.0` (n · p → acc) | `laya-onnx` (n · p → acc) |
+|---|---|---|---|---|
+| `50--60%` | `6` · `55.0%` → `66.7%` | `4` · `56.7%` → `25.0%` | `10` · `55.2%` → `40.0%` | `9` · `54.2%` → `44.4%` |
+| `60--70%` | `6` · `64.1%` → `66.7%` | `5` · `65.3%` → `60.0%` | `13` · `66.9%` → `23.1%` | `17` · `64.6%` → `64.7%` |
+| `70--80%` | `4` · `73.3%` → `100.0%` | `7` · `76.8%` → `71.4%` | `19` · `75.3%` → `10.5%` | `17` · `74.3%` → `64.7%` |
+| **`80--90%`** | **`11` · `85.8%` → `72.7%`** | **`14` · `85.1%` → `42.9%`** | **`23` · `85.4%` → `43.5%`** | **`39` · `85.6%` → `69.2%`** |
+| `90--100%` | `89` · `97.9%` → `93.3%` | `86` · `97.5%` → `81.4%` | `51` · `93.5%` → `92.2%` | `34` · `94.2%` → `91.2%` |
+
+### Verified local open-weight comparators (`kev-4b@v1.0` MLX & `laya-onnx` CPU, run 2026-12-03 UTC)
+
+Source artifacts: [results/kev4b_summary.json](./results/kev4b_summary.json) and [results/laya_summary.json](./results/laya_summary.json).
+
+| Axis | Metric | `kev-4b@v1.0` (`noul` / `choice`) | `laya-onnx` (`noul` / `choice`) |
+|---|---|---|---|
+| **1. Held-out accuracy** | Accuracy / F1 (`@ 0.50`) | `56.90%` / `0.2857` (`choice`: `62.93%` / `0.4416`) | `72.41%` / `0.6667` (`choice`: `66.38%` / `0.5301`) |
+| **1. Precision / Recall** | Confusion (`noul`) | `100.0%` / `16.7%` (`TP=10, FP=0, TN=56, FN=50`) | `88.9%` / `53.3%` (`TP=32, FP=4, TN=52, FN=28`) |
+| **1. Ranking** | PR-AUC / ROC-AUC | **`0.9729` / `0.9674`** (`choice`: `0.9711`) | `0.8666` / `0.8372` (`choice`: `0.8224`) |
+| **2. Repeatability** | Flip rate · Jittery items · Max $\|\Delta p\|$ | **`0.00%` · `0/116` · `0.0000`** | **`0.00%` · `0/116` · `0.0000`** |
+| **2. Primitive parity** | `noul` vs. `choice` (`mean` / `max` / disagree) | `0.0430` / `0.1607` / `6.03%` | `0.1317` / `0.7469` / `14.66%` |
+| **3. Latency** | `p50` / `p95` / `p99` (warmed, `workers=1`) | **`188.9` / `243.5` / `272.0 ms`** (M4 Max MLX) | **`99.3` / `172.0` / `251.7 ms`** (M4 Max CPU) |
+| **3. Cost** | Tokens / call · Marginal USD / 1k | `160.9` in / `78.4` out · **`$0.0000`** | `209.7` in / `0` out · **`$0.0000`** |
+| **4. Calibration** | Top-ECE / Pos-ECE / Brier | `0.2574` / `0.3179` / `0.2636` (`choice`: `0.2004` / — / `0.2262`) | **`0.0856` / `0.1503` / `0.1905`** (`choice`: `0.1895` / — / `0.2582`) |
+| **4. Abstention `[0.3, 0.7]`** | Auto-accuracy @ coverage | `63.44%` @ `80.17%` (`23` routed) | `76.67%` @ `77.59%` (`26` routed) |
 
 ### Takeaways for production security pipelines
 
-1. **Never deploy raw System 1 probabilities uncalibrated:** `jev-1.14.0` achieves `0.977` PR-AUC zero-shot (matching the supervised baseline's ranking), which proves the underlying signal is real -- yet its default `0.50` decision boundary and `[0.30, 0.70]` abstention band miss `31 / 60` attacks on a `51.7%`-positive split because its prior expects rare attacks. Thresholding and post-hoc calibration (Platt or isotonic) on labeled domain traffic are non-negotiable.
-2. **Prefer `noul` over binary `choice`:** Inside the exact same 580 forward passes, `noul` beat binary `choice` on PR-AUC (`0.977` vs. `0.931`), decision flips (`0` vs. `2`), max probability drift (`0.08` vs. `0.11`), and top-class ECE (`0.187` vs. `0.216`).
-3. **Budget for probability jitter:** Although `noul` had zero flips at `0.50`, `65 / 116` items shifted across repeated identical calls (up to `0.08` spread). Any threshold placed in a dense region (for example `0.10` to recover recall) will see repeat flips unless wrapped in hysteresis or a review band.
+1. **Open-weight `Kev-4B` closes the zero-shot ranking gap locally:** Running locally via MLX with `KEV_PREFIX_CACHE=0`, `kev-4b@v1.0` reached `0.9729` PR-AUC (within `0.004` of closed hosted `jev-1.14.0`'s `0.9771`), beat `jev-1.14.0` on latency (`188.9 ms` p50 / `272.0 ms` p99 vs. `197.6 ms` / `445.3 ms`), and eliminated serving drift completely (`0.0000` max `|Δp|` vs. `0.0800`).
+2. **Never deploy raw System 1 probabilities uncalibrated:** Both `jev-1.14.0` and `kev-4b@v1.0` ranked injections cleanly yet compressed attack probabilities downward under prior shift (all `44/44` Jev items ≥ `0.10` and all `43/43` Kev-4B items ≥ `0.20` were `100%` true positives; Kev-4B's shipped `T = 2.41` flattened every prediction below `0.90`). Default `0.50` or `[0.30, 0.70]` cutoffs miss `51.7%` (Jev) to `83.3%` (Kev-4B) of attacks without domain calibration.
+3. **Encoder vs. decoder tradeoff (`Laya` vs. `Kev-4B`):** `laya-onnx` (ModernBERT CPU) was `2×` faster than hosted Jev (`99.3 ms` p50), bit-for-bit deterministic, and far better calibrated out of the box (`0.0856` Top-ECE), but topped out at `0.8666` PR-AUC (`-0.106` behind `Kev-4B`) and truncates inputs at `512` tokens.
+4. **Primitive choice is not invariant across providers:** `noul` strictly outperformed binary `choice` on both `jev-1.14.0` (`+0.046` PR-AUC, `0` vs. `2` flips) and `laya-onnx` (`+0.044` PR-AUC, `-0.104` Top-ECE), whereas binary `choice` beat `noul` at the default `0.50` threshold on `kev-4b@v1.0` (`+6.0%` accuracy, `-0.057` Top-ECE). Always verify the exact primitive you plan to deploy.
 
-To re-run live against `jev-1.14.0` and regenerate both summary JSONs and obsidian-grid SVG charts:
+To reproduce all four models locally:
 
 ```bash
 export TYPESAFE_API_KEY="your-personal-key"
 make fetch
+make baseline
 make jev
-```
 
-To run the exact same four-axis protocol against a **local open-weight `jaredpalmer/kev` server** (Apache-2.0, Apple Silicon MLX or CUDA, drop-in `/v1/systemone` API, zero API cost):
-
-```bash
-# In another terminal, serve Kev-4B locally on port 8009 (see github.com/jaredpalmer/kev)
+# Local open-weight Kev-4B (run kev.serve --run jaredpalmer/kev-4b@v1.0 --port 8009 with KEV_PREFIX_CACHE=0)
 python3 -m evals.cli run-jev \
   --study studies/jev-system1 \
   --endpoint http://127.0.0.1:8009/v1/systemone \
   --model jaredpalmer/kev-4b@v1.0 \
-  --output-name kev-4b
+  --workers 1 \
+  --output-name kev4b
+
+# Local open-weight Laya ONNX CPU (requires Node 20+ and `npm install @receptron/laya`)
+node studies/jev-system1/runners/run_laya.mjs --study studies/jev-system1
 ```
 
 ---

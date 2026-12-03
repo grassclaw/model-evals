@@ -33,35 +33,36 @@ This harness is **MIT open source** and **zero-dependency Python 3 (stdlib only)
 
 ## Studies
 
-| Study | Model under test | Baseline comparator | Public dataset | Live API status |
-|---|---|---|---|---|
-| [01 -- TypeSafe Jev (System 1)](./studies/jev-system1/README.md) | `jev-1.14.0` (`POST /v1/systemone`) | `tfidf-logreg-l2` (pure stdlib) | `deepset/prompt-injections` (`cc-by-4.0`, `N = 116` test) | **Both verified** (`580` calls each, `k = 5` repeats) |
+| Study | Models evaluated (all verified, `k = 5` repeats each) | Public dataset | Total runs |
+|---|---|---|---|
+| [01 -- System 1 Models vs. Linear Baseline](./studies/jev-system1/README.md) | `tfidf-logreg-l2` (linear) · `jev-1.14.0` (closed hosted) · `kev-4b@v1.0` (open Qwen3.5 MLX) · `laya-onnx` (open ModernBERT CPU) | `deepset/prompt-injections` (`cc-by-4.0`, `N = 116` test) | **`2,320` verified calls** (`580` per model) |
 
 ---
 
-## Study 01 snapshot: `deepset/prompt-injections` (`N = 116`, `k = 5`)
+## Study 01 snapshot: 4 model classes on `deepset/prompt-injections` (`N = 116`, `k = 5`)
 
-Every figure below is **Verified** from code run in this repository on the identical SHA-256-pinned held-out split (`c7c1c6cf4278...`, `60` prompt injections / `56` benign).
+Every cell below is **Verified** from code run in this repository on the identical SHA-256-pinned held-out split (`c7c1c6cf4278...`, `60` prompt injections / `56` benign) with the identical `noul` + binary `choice` prompts (primary column reports `noul`).
 
-| Axis | Metric | `tfidf-logreg-l2` (Supervised) | `jev-1.14.0` (Zero-shot `noul`) |
-|---|---|---|---|
-| **1. Held-out accuracy** | Accuracy / F1 (`@ 0.50`) | `88.79%` / `0.8785` | `73.28%` / `0.6517` |
-| **1. Precision / Recall** | TP / FP / TN / FN | `100.0%` / `78.3%` (`47/0/56/13`) | `100.0%` / `48.3%` (`29/0/56/31`) |
-| **1. Ranking** | PR-AUC / ROC-AUC | `0.9824` / `0.9786` | `0.9771` / `0.9766` |
-| **2. Repeatability** | Item flip rate (`k = 5`) | `0.00%` (`0 / 116`) | `0.00%` (`0 / 116`; `choice`: `1.72%`, `2 / 116`) |
-| **2. Probability drift** | Items w/ jitter · Max $\|\Delta p\|$ | `0 / 116` · `0.0000` | `65 / 116` (`56.0%`) · `0.0800` |
-| **3. Latency** | Wall-clock `p50` / `p95` / `p99` | `0.077` / `0.340` / `0.560 ms` | `197.6` / `313.1` / `445.3 ms` |
-| **3. Unit cost** | Tokens / item · USD / 1k items | `0` · `$0.0000` | `470.4` in / `54.3` out · `$0.0198` (`$0.0115` total) |
-| **4. Calibration** | Top-class ECE / Pos-class ECE / Brier | `0.0646` / `0.1320` / `0.0931` | `0.1866` / `0.2565` / `0.2118` |
-| **4. Stated `80–90%` bin** | Mean stated `p` vs. actual accuracy | `85.8%` vs. `72.7%` (`n = 11`) | `85.1%` vs. `42.9%` (`n = 14`) |
-| **4. Abstention `[0.3, 0.7]`** | Auto-accuracy @ coverage | `91.35%` @ `89.66%` (`12` routed) | `75.70%` @ `92.24%` (`9` routed) |
+| Axis | Metric | `tfidf-logreg-l2` (Supervised) | `jev-1.14.0` (Closed Hosted) | `kev-4b@v1.0` (Open MLX) | `laya-onnx` (Open CPU) |
+|---|---|---:|---:|---:|---:|
+| **1. Held-out accuracy** | Accuracy (`@ 0.50`) | **`88.79%`** | `73.28%` | `56.90%` (`choice`: `62.9%`) | `72.41%` |
+| **1. Precision / Recall** | `P / R / F1` | `100% / 78.3% / 0.879` | `100% / 48.3% / 0.652` | `100% / 16.7% / 0.286` | `88.9% / 53.3% / 0.667` |
+| **1. Ranking** | **PR-AUC / ROC-AUC** | **`0.9824` / `0.9786`** | **`0.9771` / `0.9766`** | **`0.9729` / `0.9674`** | `0.8666` / `0.8372` |
+| **2. Repeatability** | Item flip rate (`k = 5`) | `0.00%` | `0.00%` (`choice`: `1.72%`) | `0.00%` | `0.00%` |
+| **2. Probability drift** | Jittery items · Max $\|\Delta p\|$ | `0/116` · `0.0000` | **`65/116` · `0.0800`** | `0/116` · `0.0000` | `0/116` · `0.0000` |
+| **3. Latency** | Wall-clock `p50` / `p99` | **`0.08` / `0.56 ms`** | `197.6` / `445.3 ms` | **`188.9` / `272.0 ms`** | **`99.3` / `251.7 ms`** |
+| **3. Marginal API cost** | USD / 1,000 items | `$0.0000` | `$0.0198` | `$0.0000` (local MLX) | `$0.0000` (local CPU) |
+| **4. Calibration** | Top-ECE / Pos-ECE / Brier | **`0.065` / `0.132` / `0.093`** | `0.187` / `0.257` / `0.212` | `0.257` / `0.318` / `0.264` | **`0.086` / `0.150` / `0.190`** |
+| **4. Stated `80–90%` bin** | Mean stated `p` → actual | `85.8%` → `72.7%` (`n=11`) | `85.1%` → `42.9%` (`n=14`) | `85.4%` → `43.5%` (`n=23`) | `85.6%` → `69.2%` (`n=39`) |
+| **4. Abstention `[0.3, 0.7]`** | Auto-accuracy @ coverage | `91.3%` @ `90%` | `75.7%` @ `92%` | `63.4%` @ `80%` | `76.7%` @ `78%` |
 
 ### Key findings (Study 01)
 
-1. **Strong zero-shot ranking, severe default-threshold recall loss:** Without seeing a single training row, `jev-1.14.0` matches the supervised baseline's ranking power (`0.9771` vs. `0.9824` PR-AUC). Yet at the default `0.50` threshold it misses **51.7% of injections (`31 / 60` FN)** because all `44` items scored `p >= 0.10` were `100%` true positives — uncalibrated thresholds silently drop attacks.
-2. **Low flips, measurable probability jitter:** `noul` had `0 / 116` decision flips at `0.50`, but **65 / 116 items (`56.0%`)** varied in probability across identical calls (`max |Δp| = 0.08`). Asking binary `choice` in the same request produced `2 / 116` flips (`max |Δp| = 0.11`), lower ranking (`0.931` PR-AUC), and up to **`0.25`** intra-request disagreement with `noul`.
-3. **Speed & unit economics verified:** Live wall-clock latency (`197.6 ms` p50, `445.3 ms` p99) tracks TypeSafe's reported `70–500 ms` band at `$0.0198 / 1,000` items — roughly `2,566×` slower than a `0.08 ms` local linear model.
-4. **Stated `80%` did NOT mean `80%` right out of the box:** On this `51.7%`-positive held-out split, `jev-1.14.0`'s `80–90%` top-class bucket averaged `85.1%` stated confidence against **`42.9%` empirical accuracy** (`Top-ECE = 0.1866` vs. baseline `0.0646`), driven by confident false negatives. Post-hoc calibration against domain-labeled traffic remains mandatory.
+1. **Open-weight `Kev-4B` on a laptop matched closed `jev-1.14.0` on ranking and beat it on latency and determinism:** Running locally on Apple Silicon MLX (`$0` API cost, drop-in `/v1/systemone`), `kev-4b@v1.0` landed within `0.004` of `jev-1.14.0` on PR-AUC (`0.9729` vs. `0.9771`), ran faster (`188.9 ms` p50 / `272.0 ms` p99 vs. `197.6 ms` / `445.3 ms`), and had **`0 / 116` jittery items** vs. `jev-1.14.0`'s `65 / 116` (`max |Δp| = 0.08`).
+2. **Every zero-shot System 1 model failed out-of-the-box calibration under prior shift:** Neither `jev-1.14.0` (`85.1% → 42.9%`) nor `kev-4b@v1.0` (`85.4% → 43.5%`) meant ~80% right in the `80–90%` bucket. Both compressed attack probabilities downward (all `44 / 44` Jev items ≥ `0.10` and all `43 / 43` Kev-4B items ≥ `0.20` were `100%` true positives), causing default `0.50` cutoffs to miss `51.7%` (Jev) and `83.3%` (Kev-4B) of injections.
+3. **ModernBERT ONNX (`laya-onnx`) traded ranking ceiling for CPU speed and better raw calibration:** At `99.3 ms` p50 on plain CPU (`0` flips, `0.0000` drift), `laya-onnx` beat both `jev-1.14.0` and `kev-4b@v1.0` on Top-ECE (`0.086`) and default F1 (`0.667`), but hit a lower discriminative ceiling (`0.867` PR-AUC vs. `0.973–0.977`) and a hard `512`-token cap.
+4. **Only the closed hosted API was non-deterministic:** All three local models (`tfidf-logreg-l2`, `kev-4b@v1.0`, `laya-onnx`) produced `0.0000` drift across `580` calls each; `jev-1.14.0` drifted on `56.0%` of items (`noul`) and flipped `2 / 116` items on binary `choice`.
+5. **The AI Minimalism baseline still won every axis once `546` labels existed:** A 150-line stdlib TF-IDF linear model beat all three System 1 models on accuracy (`88.8%`), F1 (`0.879`), PR-AUC (`0.982`), Top-ECE (`0.065`), Brier (`0.093`), and latency (`0.08 ms` — `1,290×–2,566×` faster). System 1 models earn their keep in **zero-shot / cold-start** settings — and only after threshold calibration on domain traffic.
 
 ---
 
