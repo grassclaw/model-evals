@@ -89,6 +89,33 @@ make fetch
 make jev
 ```
 
+To run the exact same four-axis protocol against a **local open-weight `jaredpalmer/kev` server** (Apache-2.0, Apple Silicon MLX or CUDA, drop-in `/v1/systemone` API, zero API cost):
+
+```bash
+# In another terminal, serve Kev-4B locally on port 8009 (see github.com/jaredpalmer/kev)
+python3 -m evals.cli run-jev \
+  --study studies/jev-system1 \
+  --endpoint http://127.0.0.1:8009/v1/systemone \
+  --model jaredpalmer/kev-4b@v1.0 \
+  --output-name kev-4b
+```
+
+---
+
+## Open-source System 1 / Jev-compatible ecosystem (inspected 2026-12-02)
+
+TypeSafe Jev itself is closed and hosted, so open-weight System 1 comparators matter for reproducible evaluation and self-hosted security boundaries. Repository metadata and READMEs below were inspected directly on GitHub on 2026-12-02 (no weights executed yet):
+
+| Repository | Commit SHA (prefix) | License | Category | Evaluation / audit role |
+|---|---|---|---|---|
+| [jaredpalmer/kev](https://github.com/jaredpalmer/kev) | `0a7b8d15` | Apache-2.0 | **Open-weight System 1 family** (`0.8B / 4B / 9B / 27B` on Qwen3.5/3.8) | **Drop-in `/v1/systemone` comparator** (Apple Silicon MLX & CUDA); ships fitted calibration temperatures (`T = 1.32--2.41`) |
+| [receptron/laya](https://github.com/receptron/laya) | `60d5ee6e` | MIT code / Apache-2.0 weights (`convaiinnovations/laya`) | **Open-weight System 1 ONNX runner** (ModernBERT + decision head, ~1.7 GB fp32) | Local CPU Node.js/TS comparator; note that Laya defines `confidence = 1 - normalized_entropy` (distinct from TypeSafe's formula) and exposes `answer_confidence = max(p)` |
+| [Zefan-Cai/Open-Jev](https://github.com/Zefan-Cai/Open-Jev) | `bd411888` | MIT | **Open-weight LoRA + scalar decision head** (`2B / 9B / 27B v1.1` on Qwen) | Independent open comparator with public evaluation ledgers; notably reports 2B scoring `64.8%` vs. BM25 `82.4%` on a natural support-routing pilot |
+| [kyegomez/open-jev](https://github.com/kyegomez/open-jev) | `93843ef2` | Apache-2.0 | **Untrained architecture sketch** (PyTorch, random weights + hash tokenizer) | Educational reference only; not an evaluable checkpoint |
+| [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast) | `86e0096b` | MIT | **Open-source browser agent harness** (calls hosted TypeSafe Jev + small text LLM) | Application harness rather than a model; candidate for a code-level boundary audit in [grassclaw/oss-reviews](https://github.com/grassclaw/oss-reviews) |
+
+> **Cross-implementation calibration warning (verified from docs):** TypeSafe (`(p_max - 1/n) / (1 - 1/n)`) and Laya (`1 - normalized_entropy`) define `confidence` differently. Comparing models across providers requires calibrating strictly on raw probabilities (`noul` $p$ or `choice.probabilities`).
+
 ---
 
 ## Sources and references

@@ -88,7 +88,16 @@ make baseline
 # 4. Run live jev-1.14.0 evaluation (580 calls ~ $0.01 at list price) and overlay results
 export TYPESAFE_API_KEY="your-personal-key"
 make jev
+
+# Or point the same harness at a local open-weight jaredpalmer/kev server (zero API cost)
+python3 -m evals.cli run-jev \
+  --study studies/jev-system1 \
+  --endpoint http://127.0.0.1:8009/v1/systemone \
+  --model jaredpalmer/kev-4b@v1.0 \
+  --output-name kev-4b
 ```
+
+See [studies/jev-system1/README.md](./studies/jev-system1/README.md) for the verified open-source System 1 ecosystem matrix (`jaredpalmer/kev`, `receptron/laya`, `Zefan-Cai/Open-Jev`, `kyegomez/open-jev`, and `browser-use/jev-ultrafast`).
 
 Score any JSONL receipt file offline (including the bundled OpenAPI-shaped test fixture):
 
