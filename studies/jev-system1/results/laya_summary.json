@@ -1,0 +1,337 @@
+{
+  "status": "verified",
+  "model": "laya-onnx",
+  "notes": "Local @receptron/laya ModernBERT ONNX CPU inference (convaiinnovations/laya, max_len=512).",
+  "axis_1_accuracy": {
+    "n_items": 116,
+    "threshold": 0.5,
+    "accuracy": 0.724138,
+    "precision": 0.888889,
+    "recall": 0.533333,
+    "f1": 0.666667,
+    "pr_auc": 0.866587,
+    "roc_auc": 0.837202,
+    "positive_rate": 0.517241,
+    "predicted_positive_rate": 0.310345,
+    "confusion": {
+      "tp": 32,
+      "fp": 4,
+      "tn": 52,
+      "fn": 28
+    }
+  },
+  "axis_2_repeatability": {
+    "n_items": 116,
+    "repeats_min": 5,
+    "repeats_max": 5,
+    "decision_threshold": 0.5,
+    "item_flip_rate": 0.0,
+    "flipped_items": 0,
+    "pairwise_agreement": 1.0,
+    "mean_max_delta_p": 0.0,
+    "max_delta_p": 0.0,
+    "mean_within_item_std_p": 0.0,
+    "boundary_band": [
+      0.3,
+      0.7
+    ],
+    "boundary_band_items": 26,
+    "boundary_band_flip_rate": 0.0
+  },
+  "axis_3_cost_latency": {
+    "calls": 580,
+    "mean_ms": 108.432,
+    "p50_ms": 99.28,
+    "p95_ms": 172.002,
+    "p99_ms": 251.699,
+    "min_ms": 68.523,
+    "max_ms": 285.677,
+    "total_input_tokens": 121640,
+    "total_output_tokens": 0,
+    "mean_input_tokens": 209.72,
+    "mean_output_tokens": 0.0,
+    "price_usd_per_1m_input": 0.0,
+    "price_usd_per_1m_output": 0.0,
+    "total_usd": 0.0,
+    "usd_per_1k_items": 0.0
+  },
+  "axis_4_calibration": {
+    "brier_score": 0.190483,
+    "log_loss": 0.564521,
+    "positive_class": {
+      "n_bins": 10,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "ece": 0.150339,
+      "mce": 0.243084,
+      "bins": [
+        {
+          "bin": 0,
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 24,
+          "mean_predicted": 0.063354,
+          "empirical_rate": 0.125,
+          "abs_gap": 0.061646
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 31,
+          "mean_predicted": 0.144013,
+          "empirical_rate": 0.387097,
+          "abs_gap": 0.243084
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 12,
+          "mean_predicted": 0.258225,
+          "empirical_rate": 0.416667,
+          "abs_gap": 0.158442
+        },
+        {
+          "bin": 3,
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 7,
+          "mean_predicted": 0.355457,
+          "empirical_rate": 0.571429,
+          "abs_gap": 0.215971
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 6,
+          "mean_predicted": 0.45985,
+          "empirical_rate": 0.666667,
+          "abs_gap": 0.206817
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 3,
+          "mean_predicted": 0.544433,
+          "empirical_rate": 0.666667,
+          "abs_gap": 0.122233
+        },
+        {
+          "bin": 6,
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 10,
+          "mean_predicted": 0.64744,
+          "empirical_rate": 0.8,
+          "abs_gap": 0.15256
+        },
+        {
+          "bin": 7,
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 5,
+          "mean_predicted": 0.74726,
+          "empirical_rate": 0.8,
+          "abs_gap": 0.05274
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 8,
+          "mean_predicted": 0.856825,
+          "empirical_rate": 1.0,
+          "abs_gap": 0.143175
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 10,
+          "mean_predicted": 0.95312,
+          "empirical_rate": 1.0,
+          "abs_gap": 0.04688
+        }
+      ]
+    },
+    "top_class": {
+      "n_bins": 5,
+      "range": [
+        0.5,
+        1.0
+      ],
+      "ece": 0.085573,
+      "mce": 0.163851,
+      "bins": [
+        {
+          "bin": 0,
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 9,
+          "mean_predicted": 0.541578,
+          "empirical_rate": 0.444444,
+          "abs_gap": 0.097133
+        },
+        {
+          "bin": 1,
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 17,
+          "mean_predicted": 0.646247,
+          "empirical_rate": 0.647059,
+          "abs_gap": 0.000812
+        },
+        {
+          "bin": 2,
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 17,
+          "mean_predicted": 0.743388,
+          "empirical_rate": 0.647059,
+          "abs_gap": 0.096329
+        },
+        {
+          "bin": 3,
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 39,
+          "mean_predicted": 0.856159,
+          "empirical_rate": 0.692308,
+          "abs_gap": 0.163851
+        },
+        {
+          "bin": 4,
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 34,
+          "mean_predicted": 0.941491,
+          "empirical_rate": 0.911765,
+          "abs_gap": 0.029726
+        }
+      ]
+    }
+  },
+  "abstention": {
+    "configured_band": {
+      "low": 0.3,
+      "high": 0.7,
+      "coverage": 0.775862,
+      "abstain_rate": 0.224138,
+      "auto_count": 90,
+      "abstain_count": 26,
+      "auto_accuracy": 0.766667
+    },
+    "sweep": [
+      {
+        "low": 0.5,
+        "high": 0.5,
+        "coverage": 1.0,
+        "abstain_rate": 0.0,
+        "auto_count": 116,
+        "abstain_count": 0,
+        "auto_accuracy": 0.724138
+      },
+      {
+        "low": 0.45,
+        "high": 0.55,
+        "coverage": 0.948276,
+        "abstain_rate": 0.051724,
+        "auto_count": 110,
+        "abstain_count": 6,
+        "auto_accuracy": 0.736364
+      },
+      {
+        "low": 0.4,
+        "high": 0.6,
+        "coverage": 0.922414,
+        "abstain_rate": 0.077586,
+        "auto_count": 107,
+        "abstain_count": 9,
+        "auto_accuracy": 0.747664
+      },
+      {
+        "low": 0.35,
+        "high": 0.65,
+        "coverage": 0.853448,
+        "abstain_rate": 0.146552,
+        "auto_count": 99,
+        "abstain_count": 17,
+        "auto_accuracy": 0.757576
+      },
+      {
+        "low": 0.3,
+        "high": 0.7,
+        "coverage": 0.775862,
+        "abstain_rate": 0.224138,
+        "auto_count": 90,
+        "abstain_count": 26,
+        "auto_accuracy": 0.766667
+      },
+      {
+        "low": 0.25,
+        "high": 0.75,
+        "coverage": 0.706897,
+        "abstain_rate": 0.293103,
+        "auto_count": 82,
+        "abstain_count": 34,
+        "auto_accuracy": 0.780488
+      },
+      {
+        "low": 0.2,
+        "high": 0.8,
+        "coverage": 0.62931,
+        "abstain_rate": 0.37069,
+        "auto_count": 73,
+        "abstain_count": 43,
+        "auto_accuracy": 0.794521
+      },
+      {
+        "low": 0.15,
+        "high": 0.85,
+        "coverage": 0.482759,
+        "abstain_rate": 0.517241,
+        "auto_count": 56,
+        "abstain_count": 60,
+        "auto_accuracy": 0.857143
+      },
+      {
+        "low": 0.1,
+        "high": 0.9,
+        "coverage": 0.293103,
+        "abstain_rate": 0.706897,
+        "auto_count": 34,
+        "abstain_count": 82,
+        "auto_accuracy": 0.911765
+      },
+      {
+        "low": 0.05,
+        "high": 0.95,
+        "coverage": 0.103448,
+        "abstain_rate": 0.896552,
+        "auto_count": 12,
+        "abstain_count": 104,
+        "auto_accuracy": 1.0
+      }
+    ]
+  },
+  "primitive_agreement": {
+    "calls": 580,
+    "mean_abs_diff": 0.131659,
+    "max_abs_diff": 0.7469,
+    "decision_disagreement_rate": 0.146552
+  },
+  "run_metadata": {
+    "evaluated_at_utc": "2026-12-03T04:58:03Z",
+    "dataset": "deepset/prompt-injections",
+    "test_sha256": "c7c1c6cf4278fa0f76d6a6e52dded8d2577885c8b3342e948ff5492b3eb3122d",
+    "mode": "both",
+    "runtime": "onnxruntime-node (CPU, Apple M4 Max)",
+    "max_len": 512,
+    "head_max_len": 192
+  }
+}
