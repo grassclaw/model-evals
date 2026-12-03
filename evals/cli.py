@@ -13,7 +13,7 @@ from typing import Any
 from evals.baseline import TfidfLogRegBaseline
 from evals.charts import render_study_charts
 from evals.dataset import fetch_study_dataset, load_split
-from evals.jev_client import TypeSafeClient
+from evals.jev_client import TypeSafeClient, is_local_endpoint
 from evals.metrics import aggregate_receipts
 
 
@@ -132,7 +132,14 @@ def cmd_jev(args: argparse.Namespace) -> int:
     pos_label = int(ds["positive_label"])
     repeats = int(args.repeats or ev["repeats"])
     model_id = str(args.model or jcfg["model"])
+    endpoint = str(args.endpoint or jcfg["endpoint"])
     mode = str(args.mode or jcfg["mode"])
+    output_name = str(args.output_name or "jev")
+    price_in = (
+        float(args.price_in)
+        if args.price_in is not None
+        else (0.0 if is_local_endpoint(endpoint) else float(jcfg["price_usd_per_1m_input_tokens"]))
+    )
 
     all_q = jcfg["questions"]
     if mode == "noul":
@@ -150,7 +157,7 @@ def cmd_jev(args: argparse.Namespace) -> int:
     else:
         raise ValueError(f"Unsupported mode '{mode}'; choose noul, choice, or both")
 
-    client = TypeSafeClient(endpoint=jcfg["endpoint"])
+    client = TypeSafeClient(endpoint=endpoint)
     receipts: list[dict[str, Any]] = []
     responded_models: set[str] = set()
 
@@ -193,7 +200,7 @@ def cmd_jev(args: argparse.Namespace) -> int:
                 }
             )
 
-    raw_path = study_dir / "results" / "jev_raw.jsonl"
+    raw_path = study_dir / "results" / f"{output_name}_raw.jsonl"
     _write_jsonl(raw_path, receipts)
 
     manifest = json.loads((study_dir / "dataset_manifest.json").read_text(encoding="utf-8"))
@@ -203,10 +210,10 @@ def cmd_jev(args: argparse.Namespace) -> int:
         threshold=float(ev["decision_threshold"]),
         abstention_band=(float(ev["abstention_band"][0]), float(ev["abstention_band"][1])),
         calibration_bins=int(ev["calibration_bins"]),
-        price_usd_per_1m_input=float(jcfg["price_usd_per_1m_input_tokens"]),
+        price_usd_per_1m_input=price_in,
         price_usd_per_1m_output=float(jcfg["price_usd_per_1m_output_tokens"]),
         status="verified",
-        notes=f"Live System One API evaluation (mode={mode}).",
+        notes=f"Live System One API evaluation (mode={mode}, endpoint={endpoint}).",
     )
     summary["run_metadata"] = {
         "evaluated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -214,11 +221,11 @@ def cmd_jev(args: argparse.Namespace) -> int:
         "test_sha256": manifest["splits"][ds["test_split"]]["sha256"],
         "mode": mode,
         "responded_models": sorted(responded_models),
-        "endpoint": jcfg["endpoint"],
+        "endpoint": endpoint,
     }
-    out_path = study_dir / "results" / "jev_summary.json"
+    out_path = study_dir / "results" / f"{output_name}_summary.json"
     out_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote verified Jev summary to {out_path}")
+    print(f"Wrote verified System One summary to {out_path}")
     return 0
 
 
@@ -273,12 +280,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_base.add_argument("--repeats", type=int, default=None)
     p_base.set_defaults(func=cmd_baseline)
 
-    p_jev = sub.add_parser("run-jev", help="Run live TypeSafe Jev System One evaluation")
+    p_jev = sub.add_parser(
+        "run-jev",
+        help="Run live System One evaluation (hosted TypeSafe Jev or local drop-in Kev server)",
+    )
     p_jev.add_argument("--study", default="studies/jev-system1")
+    p_jev.add_argument("--endpoint", default=None, help="Override POST /v1/systemone endpoint URL")
     p_jev.add_argument("--model", default=None, help="Pinned model ID (default from config.json)")
     p_jev.add_argument("--mode", choices=["noul", "choice", "both"], default=None)
     p_jev.add_argument("--repeats", type=int, default=None)
     p_jev.add_argument("--limit", type=int, default=None, help="Optional cap on held-out items")
+    p_jev.add_argument("--output-name", default="jev", help="Result prefix under results/")
+    p_jev.add_argument("--price-in", type=float, default=None, help="Override USD per 1M input tokens")
     p_jev.add_argument("--allow-alias", action="store_true", help="Allow moving aliases")
     p_jev.set_defaults(func=cmd_jev)
 

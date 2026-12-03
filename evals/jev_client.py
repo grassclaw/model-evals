@@ -14,12 +14,19 @@ import json
 import os
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from typing import Any
 
-MOVING_ALIASES = frozenset({"jev-latest", "jev-preview"})
+MOVING_ALIASES = frozenset({"jev-latest", "jev-preview", "kev-latest"})
 DEFAULT_ENDPOINT = "https://api.typesafe.ai/v1/systemone"
+_LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+
+
+def is_local_endpoint(endpoint: str) -> bool:
+    host = (urllib.parse.urlparse(endpoint).hostname or "").lower()
+    return host in _LOCAL_HOSTS
 
 
 def noul_confidence(p: float) -> float:
@@ -127,7 +134,7 @@ def parse_system_one_response(
 
 
 class TypeSafeClient:
-    """Minimal stdlib HTTPS client for POST /v1/systemone."""
+    """Minimal stdlib HTTP(S) client for POST /v1/systemone (TypeSafe Jev or drop-in local Kev)."""
 
     def __init__(
         self,
@@ -135,12 +142,15 @@ class TypeSafeClient:
         endpoint: str = DEFAULT_ENDPOINT,
         timeout_seconds: float = 30.0,
         max_retries: int = 3,
+        require_auth: bool | None = None,
     ) -> None:
         key = api_key if api_key is not None else os.environ.get("TYPESAFE_API_KEY", "")
-        if not key.strip():
+        must_auth = (not is_local_endpoint(endpoint)) if require_auth is None else require_auth
+        if must_auth and not key.strip():
             raise RuntimeError(
                 "Missing TYPESAFE_API_KEY environment variable. "
-                "Export a personal TypeSafe API key to run live Jev evaluations."
+                "Export a personal TypeSafe API key for remote runs, or point --endpoint at a "
+                "local System One compatible server (e.g. http://127.0.0.1:8009/v1/systemone)."
             )
         self._api_key = key.strip()
         self.endpoint = endpoint
@@ -166,11 +176,12 @@ class TypeSafeClient:
         )
         body = json.dumps(payload).encode("utf-8")
         headers = {
-            "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
             "Accept": "application/json",
             "User-Agent": "grassclaw-model-evals/0.1.0",
         }
+        if self._api_key:
+            headers["Authorization"] = f"Bearer {self._api_key}"
 
         last_err: Exception | None = None
         for attempt in range(self.max_retries + 1):
