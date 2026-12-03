@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="244" viewBox="0 0 860 244" fill="none">
+  <defs>
+    <linearGradient id="leftBar" x1="0" y1="0" x2="0" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5bc8ff"/>
+      <stop offset="50%" stop-color="#6f8eff"/>
+      <stop offset="100%" stop-color="#a285f2"/>
+    </linearGradient>
+    <clipPath id="featureClip">
+      <rect width="860" height="244" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#featureClip)">
+    <rect width="860" height="244" fill="#0d162d"/>
+    <rect x="0" y="0" width="4" height="244" fill="url(#leftBar)"/>
+
+    <text x="28" y="34" fill="#5bc8ff" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4">FOUR-AXIS EMPIRICAL PROTOCOL</text>
+
+    <rect x="696" y="16" width="136" height="26" rx="13" fill="#111d3a" stroke="#304470"/>
+    <text x="764" y="33" text-anchor="middle" fill="#5bc8ff" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">READ PROTOCOL ↗</text>
+
+    <text x="28" y="66" fill="#f1f5fb" font-family="Georgia, 'Times New Roman', serif" font-size="20.5" font-weight="700">What production security systems actually need to measure</text>
+    <text x="28" y="92" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Vendor cookbooks test author-written samples and skip repeatability and probability calibration.</text>
+    <text x="28" y="110" fill="#f1f5fb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Every study scores pinned models beside a deterministic baseline on the exact same SHA-256 test split.</text>
+
+    <g transform="translate(28, 128)">
+      <rect width="192" height="94" rx="10" fill="#111d3a" stroke="#243356"/>
+      <rect x="1" y="1" width="190" height="3" rx="1.5" fill="#5bc8ff"/>
+      <text x="14" y="25" fill="#5bc8ff" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600">01  HELD-OUT ACCURACY</text>
+      <text x="14" y="47" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Unseen SHA-256 split:</text>
+      <text x="14" y="63" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Accuracy, F1, PR-AUC,</text>
+      <text x="14" y="79" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">ROC-AUC &amp; confusion.</text>
+    </g>
+    <g transform="translate(232, 128)">
+      <rect width="192" height="94" rx="10" fill="#111d3a" stroke="#243356"/>
+      <rect x="1" y="1" width="190" height="3" rx="1.5" fill="#38d9c0"/>
+      <text x="14" y="25" fill="#38d9c0" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600">02  REPEATABILITY</text>
+      <text x="14" y="47" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Same input k=5 times:</text>
+      <text x="14" y="63" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">decision flip rate and</text>
+      <text x="14" y="79" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">max probability drift.</text>
+    </g>
+    <g transform="translate(436, 128)">
+      <rect width="192" height="94" rx="10" fill="#111d3a" stroke="#243356"/>
+      <rect x="1" y="1" width="190" height="3" rx="1.5" fill="#f5b855"/>
+      <text x="14" y="25" fill="#f5b855" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600">03  COST &amp; LATENCY</text>
+      <text x="14" y="47" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Wall-clock p50/p95/p99</text>
+      <text x="14" y="63" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">ms, billed tokens, and</text>
+      <text x="14" y="79" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">USD per 1,000 items.</text>
+    </g>
+    <g transform="translate(640, 128)">
+      <rect width="192" height="94" rx="10" fill="#111d3a" stroke="#243356"/>
+      <rect x="1" y="1" width="190" height="3" rx="1.5" fill="#a285f2"/>
+      <text x="14" y="25" fill="#a285f2" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="600">04  CALIBRATION</text>
+      <text x="14" y="47" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Does stated 80% mean</text>
+      <text x="14" y="63" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">~80% right? ECE, Brier</text>
+      <text x="14" y="79" fill="#98a7c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">&amp; abstention coverage.</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="859" height="243" rx="14" stroke="#243356"/>
+</svg>

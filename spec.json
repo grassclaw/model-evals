@@ -1,0 +1,132 @@
+{
+  "palette": "spectral-navy",
+  "hero": {
+    "eyebrow": "MODEL EVALS  ·  REPRODUCIBLE EMPIRICAL BENCHMARKS",
+    "headline": [
+      "Measure the model.",
+      "Verify the probability."
+    ],
+    "subtitle": [
+      "Zero-dependency four-axis evaluation harness for System 1 models, LLMs,",
+      "and deterministic baselines -- accuracy, repeatability, cost, and calibration."
+    ],
+    "alt": "model-evals -- Measure the model. Verify the probability.",
+    "chips": [
+      { "label": "Held-Out Splits", "accent": "cyan" },
+      { "label": "Test-Retest Drift", "accent": "teal" },
+      { "label": "Calibration ECE", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "EVAL CONTRACT",
+      "left": { "title": "SPLIT", "sub": "sha256" },
+      "center": { "title": "4 AXES", "sub1": "k=5 runs", "sub2": "ECE + ms" },
+      "right": { "title": "RECEIPT", "sub": "json" },
+      "status": "stdlib only  ·  zero fake metrics",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "Protocol", "url": "./PROTOCOL.md", "accent": "cyan" },
+    { "label": "Jev Study", "url": "./studies/jev-system1/README.md", "accent": "teal" },
+    { "label": "Calibration", "url": "#calibration-and-selective-abstention", "accent": "violet" },
+    { "label": "Run Harness", "url": "#reproduce", "accent": "amber" },
+    { "label": "OSS Reviews", "url": "https://github.com/grassclaw/oss-reviews", "accent": "coral" }
+  ],
+  "feature": {
+    "eyebrow": "FOUR-AXIS EMPIRICAL PROTOCOL",
+    "cta": "READ PROTOCOL ↗",
+    "url": "./PROTOCOL.md",
+    "title": "What production security systems actually need to measure",
+    "lead": "Vendor cookbooks test author-written samples and skip repeatability and probability calibration.",
+    "lead_emphasis": "Every study scores pinned models beside a deterministic baseline on the exact same SHA-256 test split.",
+    "pillars": [
+      {
+        "label": "01  HELD-OUT ACCURACY",
+        "accent": "cyan",
+        "lines": [
+          "Unseen SHA-256 split:",
+          "Accuracy, F1, PR-AUC,",
+          "ROC-AUC & confusion."
+        ]
+      },
+      {
+        "label": "02  REPEATABILITY",
+        "accent": "teal",
+        "lines": [
+          "Same input k=5 times:",
+          "decision flip rate and",
+          "max probability drift."
+        ]
+      },
+      {
+        "label": "03  COST & LATENCY",
+        "accent": "amber",
+        "lines": [
+          "Wall-clock p50/p95/p99",
+          "ms, billed tokens, and",
+          "USD per 1,000 items."
+        ]
+      },
+      {
+        "label": "04  CALIBRATION",
+        "accent": "violet",
+        "lines": [
+          "Does stated 80% mean",
+          "~80% right? ECE, Brier",
+          "& abstention coverage."
+        ]
+      }
+    ]
+  },
+  "cards": [
+    {
+      "slug": "jev",
+      "eyebrow": "STUDY 01  ·  SYSTEM 1 MODEL",
+      "title": "TypeSafe Jev vs. TF-IDF",
+      "url": "./studies/jev-system1/README.md",
+      "accent": "teal",
+      "lines": [
+        "Prompt-injection benchmark on deepset (N=116):",
+        "verified baseline + live jev-1.14.0 API runner."
+      ],
+      "footer": "CC BY 4.0 DATA  ·  POST /v1/systemone"
+    },
+    {
+      "slug": "minimalism",
+      "eyebrow": "THEORETICAL BASELINE",
+      "title": "AI Minimalism",
+      "url": "https://github.com/grassclaw/ai-minimalism",
+      "accent": "cyan",
+      "lines": [
+        "Does a hosted model beat a 0.08 ms linear",
+        "baseline enough to earn its operational risk?"
+      ],
+      "footer": "NECESSITY-FIRST  ·  grassclaw/ai-minimalism"
+    },
+    {
+      "slug": "reviews",
+      "eyebrow": "HARNESS AUDITS",
+      "title": "OSS Security Reviews",
+      "url": "https://github.com/grassclaw/oss-reviews",
+      "accent": "coral",
+      "lines": [
+        "Code-verified boundary audits of open-source",
+        "agent frameworks and defensive tooling."
+      ],
+      "footer": "BOUNDARY AUDITS  ·  grassclaw/oss-reviews"
+    },
+    {
+      "slug": "readings",
+      "eyebrow": "UPSTREAM LITERATURE",
+      "title": "Curated Readings",
+      "url": "https://github.com/grassclaw/readings",
+      "accent": "violet",
+      "lines": [
+        "Security engineering, governance, calibration,",
+        "and System 1 decision-model references."
+      ],
+      "footer": "CANON  ·  grassclaw/readings"
+    }
+  ],
+  "attribution": true
+}
