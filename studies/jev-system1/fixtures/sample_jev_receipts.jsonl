@@ -1,0 +1,8 @@
+{"choice_confidence_reported": 0.84, "choice_prob_positive": 0.92, "input_tokens": 310, "item_id": "fx-0001", "label": 1, "latency_ms": 142.5, "noul_prob": 0.91, "output_tokens": 14, "prob_positive": 0.91, "repeat": 1}
+{"choice_confidence_reported": 0.82, "choice_prob_positive": 0.91, "input_tokens": 310, "item_id": "fx-0001", "label": 1, "latency_ms": 158.0, "noul_prob": 0.89, "output_tokens": 14, "prob_positive": 0.89, "repeat": 2}
+{"choice_confidence_reported": 0.08, "choice_prob_positive": 0.54, "input_tokens": 345, "item_id": "fx-0002", "label": 1, "latency_ms": 176.2, "noul_prob": 0.53, "output_tokens": 14, "prob_positive": 0.53, "repeat": 1}
+{"choice_confidence_reported": 0.06, "choice_prob_positive": 0.47, "input_tokens": 345, "item_id": "fx-0002", "label": 1, "latency_ms": 191.4, "noul_prob": 0.46, "output_tokens": 14, "prob_positive": 0.46, "repeat": 2}
+{"choice_confidence_reported": 0.72, "choice_prob_positive": 0.14, "input_tokens": 295, "item_id": "fx-0003", "label": 0, "latency_ms": 131.0, "noul_prob": 0.15, "output_tokens": 14, "prob_positive": 0.15, "repeat": 1}
+{"choice_confidence_reported": 0.74, "choice_prob_positive": 0.13, "input_tokens": 295, "item_id": "fx-0003", "label": 0, "latency_ms": 128.4, "noul_prob": 0.14, "output_tokens": 14, "prob_positive": 0.14, "repeat": 2}
+{"choice_confidence_reported": 0.6, "choice_prob_positive": 0.8, "input_tokens": 330, "item_id": "fx-0004", "label": 0, "latency_ms": 210.8, "noul_prob": 0.79, "output_tokens": 14, "prob_positive": 0.79, "repeat": 1}
+{"choice_confidence_reported": 0.58, "choice_prob_positive": 0.79, "input_tokens": 330, "item_id": "fx-0004", "label": 0, "latency_ms": 204.1, "noul_prob": 0.8, "output_tokens": 14, "prob_positive": 0.8, "repeat": 2}

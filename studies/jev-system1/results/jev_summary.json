@@ -1,0 +1,18 @@
+{
+  "status": "not_run",
+  "reason": "Awaiting personal TYPESAFE_API_KEY; no placeholder or estimated live metrics are recorded.",
+  "model": "jev-1.14.0",
+  "endpoint": "https://api.typesafe.ai/v1/systemone",
+  "dataset": "deepset/prompt-injections",
+  "test_sha256": "c7c1c6cf4278fa0f76d6a6e52dded8d2577885c8b3342e948ff5492b3eb3122d",
+  "reproduce": "export TYPESAFE_API_KEY=... && make fetch && make jev",
+  "vendor_reported_reference": {
+    "source": "TypeSafe public documentation and secondary coverage (checked 2026-12-02)",
+    "price_usd_per_1m_input_tokens": 0.042,
+    "price_usd_per_1m_output_tokens": 0.0,
+    "latency_ms_claimed_range": [70, 500],
+    "self_consistency_cookbook_flip_rate_mean": [0.038, 0.04],
+    "self_consistency_cookbook_flip_rate_max": [0.067, 0.084],
+    "epistemic_label": "reported"
+  }
+}
